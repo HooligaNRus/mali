@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конфликт в Азаваде и Мали</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Share+Tech+Mono&family=Oswald:wght@300;400;600&display=swap');
+
+:root {
+–bg: #0b0e15;
+–surface: #111520;
+–panel: #0e1219;
+–border: #1c2235;
+–govt: #d94f3b;
+–rebel: #3b9fff;
+–jnim: #f0a500;
+–isgs: #9b59b6;
+–wagner: #c0392b;
+–neutral: #2e3a55;
+–text: #dce3f0;
+–muted: #556080;
+–sand: #c8a96e;
+–green: #2ecc71;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Share Tech Mono’, monospace;
+min-height: 100vh;
+overflow: hidden;
+}
+
+/* ── HEADER ── */
+.hdr {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 12px 24px;
+border-bottom: 1px solid var(–border);
+background: var(–surface);
+position: relative;
+z-index: 10;
+}
+.hdr-left h1 {
+font-family: ‘Russo One’, sans-serif;
+font-size: clamp(14px, 2vw, 20px);
+letter-spacing: 3px;
+text-transform: uppercase;
+}
+.hdr-left h1 em { color: var(–rebel); font-style: normal; }
+.hdr-left p { font-size: 10px; color: var(–muted); letter-spacing: 2px; margin-top: 3px; }
+.live-badge {
+display: flex; align-items: center; gap: 6px;
+background: rgba(217,79,59,0.12);
+border: 1px solid rgba(217,79,59,0.4);
+padding: 5px 12px; border-radius: 2px;
+font-size: 11px; letter-spacing: 1.5px; color: var(–govt);
+text-transform: uppercase;
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(–govt); animation: blink 1.4s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* ── LAYOUT ── */
+.body {
+display: grid;
+grid-template-columns: 1fr 320px;
+height: calc(100vh - 57px);
+overflow: hidden;
+}
+
+/* ── MAP ── */
+.map-wrap {
+position: relative;
+background: radial-gradient(ellipse at 40% 35%, #0e1826 0%, #080b10 100%);
+overflow: hidden;
+border-right: 1px solid var(–border);
+}
+
+/* SVG map fill full */
+#map { width: 100%; height: 100%; display: block; }
+
+/* Scanline overlay */
+.map-wrap::after {
+content: ‘’;
+position: absolute; inset: 0;
+background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.06) 4px);
+pointer-events: none;
+}
+
+/* ── SIDE PANEL ── */
+.side {
+display: flex;
+flex-direction: column;
+background: var(–panel);
+overflow: hidden;
+}
+.side-scroll {
+overflow-y: auto;
+flex: 1;
+scrollbar-width: thin;
+scrollbar-color: var(–border) transparent;
+}
+
+/* Section header */
+.sec-hdr {
+padding: 12px 16px 8px;
+font-size: 9px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–muted);
+border-bottom: 1px solid var(–border);
+background: var(–surface);
+position: sticky; top: 0; z-index: 2;
+}
+.sec-hdr span { color: var(–sand); }
+
+/* Legend items */
+.legend { padding: 12px 16px; }
+.leg-group { margin-bottom: 14px; }
+.leg-group-title {
+font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+color: var(–muted); margin-bottom: 8px;
+padding-bottom: 4px; border-bottom: 1px solid var(–border);
+}
+.leg-row {
+display: flex; align-items: flex-start; gap: 10px;
+margin-bottom: 7px; font-size: 11px; line-height: 1.4;
+}
+.leg-icon { flex-shrink: 0; width: 22px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.leg-swatch { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+.leg-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.leg-dash { width: 22px; height: 0; border-top: 2px dashed; flex-shrink: 0; margin-top: 7px; }
+
+/* Key facts */
+.facts { padding: 12px 16px 20px; }
+.fact {
+border-left: 2px solid var(–sand);
+padding: 8px 10px;
+margin-bottom: 10px;
+background: rgba(200,169,110,.04);
+border-radius: 0 3px 3px 0;
+}
+.fact.blue { border-color: var(–rebel); background: rgba(59,159,255,.05); }
+.fact.red { border-color: var(–govt); background: rgba(217,79,59,.05); }
+.fact.purple { border-color: var(–isgs); background: rgba(155,89,182,.05); }
+.fact.green { border-color: var(–green); background: rgba(46,204,113,.05); }
+.fact-lbl { font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: var(–sand); margin-bottom: 4px; }
+.fact.blue .fact-lbl { color: var(–rebel); }
+.fact.red .fact-lbl { color: var(–govt); }
+.fact.purple .fact-lbl { color: var(–isgs); }
+.fact.green .fact-lbl { color: var(–green); }
+.fact-txt { font-size: 10.5px; line-height: 1.6; color: var(–text); }
+
+/* Tooltip */
+#tip {
+position: absolute;
+background: rgba(10,13,20,.97);
+border: 1px solid var(–border);
+border-left: 2px solid var(–rebel);
+padding: 9px 13px;
+font-size: 10.5px; line-height: 1.5;
+pointer-events: none;
+opacity: 0; transition: opacity .15s;
+max-width: 220px; z-index: 20;
+border-radius: 2px;
+}
+#tip.on { opacity: 1; }
+#tip-name { font-family: ‘Oswald’, sans-serif; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+#tip-ctrl { color: var(–muted); font-size: 10px; }
+#tip-ctrl b { color: var(–text); }
+#tip-note { margin-top: 5px; color: #8a99bb; font-size: 10px; }
+
+/* Timeline bar */
+.tl-bar {
+background: var(–surface);
+border-top: 1px solid var(–border);
+display: flex;
+overflow-x: auto;
+flex-shrink: 0;
+scrollbar-width: none;
+padding: 0;
+}
+.tl-bar::-webkit-scrollbar { display: none; }
+.tl-item {
+flex-shrink: 0;
+padding: 8px 14px;
+border-right: 1px solid var(–border);
+min-width: 110px;
+}
+.tl-yr { font-family: ‘Russo One’, sans-serif; font-size: 10px; color: var(–sand); display: block; margin-bottom: 2px; }
+.tl-ev { font-size: 9px; color: var(–muted); line-height: 1.3; }
+
+/* SVG map elements */
+.grid { stroke: #141b2a; stroke-width: .6; }
+.sahara-div { stroke: #1e2840; stroke-width: 1; stroke-dasharray: 12 5; fill: none; }
+.country-outline { fill: none; stroke: #263050; stroke-width: 1.8; }
+.neighbor-fill { opacity: .7; }
+
+.zone-rebel { fill: rgba(59,159,255,.13); stroke: rgba(59,159,255,.55); stroke-width: 1.5; stroke-dasharray: 7 3; }
+.zone-jnim { fill: rgba(240,165,0,.09); stroke: rgba(240,165,0,.4); stroke-width: 1; stroke-dasharray: 4 3; }
+.zone-govt { fill: rgba(217,79,59,.07); stroke: rgba(217,79,59,.25); stroke-width: 1; }
+.zone-contest { fill: none; stroke: rgba(255,80,80,.6); stroke-width: 1.2; stroke-dasharray: 3 3; }
+
+.city-outer { fill: none; stroke-width: 1.5; }
+.city-core { }
+.city-pulse { fill: none; stroke-width: 1; animation: pulse-r 2.5s ease-out infinite; }
+@keyframes pulse-r { 0%{r:9;opacity:.7} 100%{r:18;opacity:0} }
+
+.city-label { font-family: ‘Share Tech Mono’, monospace; font-size: 9px; pointer-events: none; }
+.region-lbl { font-family: ‘Share Tech Mono’, monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 1.5px; fill: rgba(85,96,128,.75); }
+.azawad-lbl { font-family: ‘Russo One’, sans-serif; font-size: 15px; fill: rgba(59,159,255,.45); letter-spacing: 4px; }
+.country-lbl { font-family: ‘Share Tech Mono’, monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 2px; fill: #2a3352; }
+
+.clash { animation: clash-anim 1.6s ease-in-out infinite; }
+@keyframes clash-anim { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(1.4)} }
+
+.wagner-tag {
+fill: rgba(192,57,43,.18); stroke: rgba(192,57,43,.5); stroke-width: .8; rx: 2;
+}
+
+@media (max-width:720px) {
+.body { grid-template-columns:1fr; height:auto; overflow:auto; }
+.map-wrap { height:55vh; }
+body { overflow:auto; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header class="hdr">
+<div class="hdr-left">
+<h1>Конфликт: <em>Азавад</em> &amp; Мали</h1>
+<p>Интерактивная карта боевых действий · 2012–2026</p>
+</div>
+<div class="live-badge"><div class="live-dot"></div>Активный конфликт</div>
+</header>
+
+<div class="body">
+
+<!-- MAP -->
+
+<div class="map-wrap">
+<svg id="map" viewBox="0 0 720 630" preserveAspectRatio="xMidYMid meet">
+<defs>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="8" stroke="rgba(217,79,59,.25)" stroke-width="3"/>
+</pattern>
+<filter id="gR"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="gB"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="gY"><feGaussianBlur stdDeviation="2.5"/></filter>
+
+```
+<!-- glow layers -->
+<filter id="softglow-r" x="-50%" y="-50%" width="200%" height="200%">
+<feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="softglow-b" x="-50%" y="-50%" width="200%" height="200%">
+<feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+
+<!-- ── Background: neighbour blocks ── -->
+<!-- Algeria top -->
+<rect x="0" y="0" width="720" height="102" fill="#090c12" class="neighbor-fill"/>
+<!-- Mauritania left -->
+<rect x="0" y="102" width="75" height="290" fill="#090c12" class="neighbor-fill"/>
+<!-- Niger right -->
+<rect x="635" y="60" width="85" height="390" fill="#090c12" class="neighbor-fill"/>
+<!-- South countries -->
+<rect x="0" y="520" width="720" height="110" fill="#090c12" class="neighbor-fill"/>
+
+<!-- Neighbour labels -->
+<text x="360" y="58" class="country-lbl" text-anchor="middle">А Л Ж И Р</text>
+<text x="30" y="260" class="country-lbl" transform="rotate(-90,30,260)">МАВРИТАНИЯ</text>
+<text x="690" y="230" class="country-lbl" transform="rotate(90,690,230)">Н И Г Е Р</text>
+<text x="120" y="560" class="country-lbl">СЕНЕГАЛ / ГВИНЕЯ</text>
+<text x="420" y="570" class="country-lbl">БУРКИНА-ФАСО / КОТ-Д'ИВУАР</text>
+
+<!-- ── Grid ── -->
+<g>
+<line class="grid" x1="0" y1="120" x2="720" y2="120"/>
+<line class="grid" x1="0" y1="220" x2="720" y2="220"/>
+<line class="grid" x1="0" y1="320" x2="720" y2="320"/>
+<line class="grid" x1="0" y1="420" x2="720" y2="420"/>
+<line class="grid" x1="0" y1="520" x2="720" y2="520"/>
+<line class="grid" x1="120" y1="0" x2="120" y2="630"/>
+<line class="grid" x1="240" y1="0" x2="240" y2="630"/>
+<line class="grid" x1="360" y1="0" x2="360" y2="630"/>
+<line class="grid" x1="480" y1="0" x2="480" y2="630"/>
+<line class="grid" x1="600" y1="0" x2="600" y2="630"/>
+</g>
+
+<!-- ── MALI body ── -->
+<polygon
+points="78,108 130,106 210,82 300,72 390,70 465,80 545,88 590,78 648,98 665,138 658,200 645,264 626,308 608,345 588,384 568,416 586,448 576,480 548,514 510,532 468,546 428,554 388,562 346,567 304,562 264,556 224,550 182,536 152,522 122,512 92,502 72,482 61,452 52,412 62,374 70,334 76,292 70,254 74,202 78,160 78,130"
+fill="#0f1420" stroke="#1e2745" stroke-width="1.5"
+/>
+
+<!-- Sahara divide line -->
+<path class="sahara-div" d="M78,200 Q200,185 360,190 Q500,195 665,180"/>
+<text x="160" y="178" class="region-lbl" opacity=".55">· · · · САХАРА · · · ·</text>
+
+<!-- ── TERRITORY ZONES ── -->
+<!-- Azawad rebel zone (north Mali) -->
+<polygon class="zone-rebel"
+points="78,108 210,82 300,72 390,70 465,80 545,88 590,78 648,98 665,138 658,200 645,264 626,308 590,326 550,335 508,342 468,334 428,322 388,312 348,308 308,313 268,322 228,328 188,322 148,312 108,300 82,278 74,250 74,202 78,160"
+/>
+
+<!-- JNIM zone (central) -->
+<polygon class="zone-jnim"
+points="108,300 148,312 188,322 228,328 268,322 308,313 348,308 388,312 428,322 468,334 508,342 550,360 568,394 558,430 530,450 490,460 450,468 410,470 370,465 330,460 290,455 250,448 212,440 178,430 148,418 118,404 92,386 70,362 68,334"
+/>
+
+<!-- Contested zone Kidal–Gao corridor -->
+<polygon class="zone-contest"
+points="440,300 480,308 520,316 558,335 578,370 570,408 558,430 530,450 502,430 478,402 455,376 440,350 432,324"
+/>
+
+<!-- Govt-controlled south -->
+<polygon class="zone-govt"
+points="92,502 122,512 152,522 182,536 224,550 264,556 304,562 346,567 388,562 428,554 468,546 510,532 548,514 576,480 568,450 540,440 508,450 470,462 432,466 392,462 352,458 312,452 272,446 234,442 194,438 160,432 130,422 104,408 76,386 62,374 52,412 61,452 72,482"
+/>
+
+<!-- ── REGION LABELS ── -->
+<text x="565" y="168" class="region-lbl">рег. КИДАЛЬ</text>
+<text x="330" y="148" class="region-lbl" text-anchor="middle">рег. ТАУДЕНИТ</text>
+<text x="180" y="252" class="region-lbl">рег. ТИМБУКТУ</text>
+<text x="465" y="252" class="region-lbl">рег. ГАО</text>
+<text x="280" y="390" class="region-lbl">ЦЕНТРАЛЬНЫЙ МАЛИ (Сахель)</text>
+
+<!-- AZAWAD label -->
+<text x="330" y="215" class="azawad-lbl" text-anchor="middle">А З А В А Д</text>
+
+<!-- ── CITIES ── -->
+
+<!-- BAMAKO — capital, govt -->
+<g class="city-dot" data-n="Бамако" data-c="Правительство Мали (хунта)" data-t="Столица. Контроль FAMa. В 2024 г. JNIM атаковал аэропорт.">
+<circle cx="138" cy="492" r="11" class="city-outer" stroke="var(--govt)"/>
+<circle cx="138" cy="492" r="5" class="city-core" fill="var(--govt)" filter="url(#softglow-r)"/>
+<circle cx="138" cy="492" r="12" class="city-pulse" stroke="var(--govt)"/>
+</g>
+<text x="153" y="496" class="city-label" fill="var(--govt)">БАМАКО ★</text>
+
+<!-- KIDAL — rebel stronghold -->
+<g class="city-dot" data-n="Кидаль" data-c="FLA (захват 2025 г.)" data-t="Главный опорный пункт туарегов. FAMa захватила в нояб. 2023 при поддержке Wagner, FLA отбила в 2025.">
+<circle cx="548" cy="226" r="9" class="city-outer" stroke="var(--rebel)"/>
+<circle cx="548" cy="226" r="4" class="city-core" fill="var(--rebel)" filter="url(#softglow-b)"/>
+<circle cx="548" cy="226" r="11" class="city-pulse" stroke="var(--rebel)"/>
+</g>
+<text x="562" y="230" class="city-label" fill="var(--rebel)">КИДАЛЬ</text>
+
+<!-- GAO — contested -->
+<g class="city-dot" data-n="Гао" data-c="Спорный — FLA vs FAMa + Africa Corps" data-t="Крупный город севера. Активные бои 2025–2026. FLA захватила лагерь Wabaria.">
+<circle cx="502" cy="308" r="8" class="city-outer" stroke="var(--jnim)"/>
+<circle cx="502" cy="308" r="3.5" class="city-core" fill="var(--jnim)"/>
+</g>
+<text x="514" y="312" class="city-label" fill="var(--jnim)">ГАО</text>
+
+<!-- TIMBUKTU -->
+<g class="city-dot" data-n="Тимбукту" data-c="FAMa / под угрозой JNIM" data-t="Исторический город. Периодические атаки JNIM. В 2012 г. был захвачен джихадистами.">
+<circle cx="270" cy="266" r="6" class="city-outer" stroke="rgba(217,79,59,.7)"/>
+<circle cx="270" cy="266" r="2.5" class="city-core" fill="rgba(217,79,59,.8)"/>
+</g>
+<text x="282" y="270" class="city-label" fill="rgba(217,79,59,.8)">ТИМБУКТУ</text>
+
+<!-- TIN ZAOUATENE — key battle -->
+<g class="city-dot" data-n="Тинзауатен" data-c="FLA / туарегские силы" data-t="Июль 2024: крупнейшее поражение Wagner в Африке. ~84 наёмника + 47 малийских солдат погибло. Переломный момент войны.">
+<circle cx="596" cy="112" r="9" class="city-outer" stroke="var(--rebel)" stroke-width="2"/>
+<circle cx="596" cy="112" r="4" class="city-core" fill="var(--rebel)" filter="url(#softglow-b)"/>
+<circle cx="596" cy="112" r="12" class="city-pulse" stroke="var(--rebel)"/>
+</g>
+<text x="606" y="108" class="city-label" fill="var(--rebel)" font-size="8">ТИНЗАУАТЕН</text>
+<text x="606" y="118" class="city-label" fill="rgba(59,159,255,.55)" font-size="7">★ битва 2024</text>
+
+<!-- TESSALIT -->
+<g class="city-dot" data-n="Тессалит" data-c="FLA — атаки 2025–2026" data-t="Вблизи алжирской границы. Стратегический аэропорт. Дрон-атаки FLA на FAMa.">
+<circle cx="580" cy="158" r="5.5" class="city-outer" stroke="rgba(59,159,255,.65)"/>
+<circle cx="580" cy="158" r="2.5" class="city-core" fill="rgba(59,159,255,.8)"/>
+</g>
+<text x="590" y="162" class="city-label" fill="rgba(59,159,255,.8)">ТЕССАЛИТ</text>
+
+<!-- AGUELHOK — drone strike April 2026 -->
+<g class="city-dot" data-n="Агelхок" data-c="Дрон-удар FLA (7 апр 2026)" data-t="7 апреля 2026: FLA атаковала дроном-камикадзе позиции FAMa и Africa Corps. Жертвы не подтверждены официально.">
+<circle cx="558" cy="188" r="5.5" class="city-outer" stroke="rgba(155,89,182,.7)"/>
+<circle cx="558" cy="188" r="2.5" class="city-core" fill="rgba(155,89,182,.85)"/>
+</g>
+<text x="568" y="192" class="city-label" fill="rgba(155,89,182,.85)">АГЕЛХОК</text>
+<!-- Drone circle -->
+<circle cx="558" cy="188" r="16" fill="none" stroke="rgba(155,89,182,.3)" stroke-width="1" stroke-dasharray="3 2"/>
+
+<!-- MENAKA -->
+<g class="city-dot" data-n="Менака" data-c="JNIM vs ISGS — конкуренция" data-t="Зона столкновений JNIM и Исламского государства Сахеля (ISGS). В июле 2024: нападение ISGS на лагерь перемещённых.">
+<circle cx="606" cy="348" r="5.5" class="city-outer" stroke="rgba(240,165,0,.55)"/>
+<circle cx="606" cy="348" r="2.5" class="city-core" fill="rgba(240,165,0,.75)"/>
+</g>
+<text x="614" y="352" class="city-label" fill="rgba(240,165,0,.8)">МЕНАКА</text>
+
+<!-- MOPTI -->
+<g class="city-dot" data-n="Мопти" data-c="FAMa — под давлением JNIM" data-t="Центральный Мали. В 2024 г. JNIM сжёг >1000 домов в регионе Бандиагара.">
+<circle cx="318" cy="436" r="5" class="city-outer" stroke="rgba(217,79,59,.6)"/>
+<circle cx="318" cy="436" r="2" class="city-core" fill="rgba(217,79,59,.7)"/>
+</g>
+<text x="328" y="440" class="city-label" fill="rgba(217,79,59,.7)">МОПТИ</text>
+
+<!-- SEGOU -->
+<g class="city-dot" data-n="Сегу" data-c="FAMa — под контролем" data-t="Второй по величине город. Пока вне активной зоны боёв.">
+<circle cx="224" cy="468" r="4" class="city-outer" stroke="rgba(217,79,59,.5)"/>
+<circle cx="224" cy="468" r="2" class="city-core" fill="rgba(217,79,59,.6)"/>
+</g>
+<text x="234" y="472" class="city-label" fill="rgba(217,79,59,.6)">СЕГУ</text>
+
+<!-- ── CLASH MARKERS ── -->
+<!-- Kidal -->
+<g class="clash" transform="translate(535,214)" style="transform-origin:535px 214px">
+<line x1="-7" y1="0" x2="7" y2="0" stroke="#ff4040" stroke-width="2.2"/>
+<line x1="0" y1="-7" x2="0" y2="7" stroke="#ff4040" stroke-width="2.2"/>
+<line x1="-5" y1="-5" x2="5" y2="5" stroke="#ff4040" stroke-width="1.5"/>
+<line x1="5" y1="-5" x2="-5" y2="5" stroke="#ff4040" stroke-width="1.5"/>
+</g>
+<!-- Gao -->
+<g class="clash" transform="translate(488,295)" style="transform-origin:488px 295px; animation-delay:.5s">
+<line x1="-7" y1="0" x2="7" y2="0" stroke="#ff4040" stroke-width="2.2"/>
+<line x1="0" y1="-7" x2="0" y2="7" stroke="#ff4040" stroke-width="2.2"/>
+<line x1="-5" y1="-5" x2="5" y2="5" stroke="#ff4040" stroke-width="1.5"/>
+<line x1="5" y1="-5" x2="-5" y2="5" stroke="#ff4040" stroke-width="1.5"/>
+</g>
+<!-- Tin Zaouatene -->
+<g class="clash" transform="translate(584,102)" style="transform-origin:584px 102px; animation-delay:.8s">
+<line x1="-6" y1="0" x2="6" y2="0" stroke="#f0a500" stroke-width="2"/>
+<line x1="0" y1="-6" x2="0" y2="6" stroke="#f0a500" stroke-width="2"/>
+<line x1="-4" y1="-4" x2="4" y2="4" stroke="#f0a500" stroke-width="1.5"/>
+<line x1="4" y1="-4" x2="-4" y2="4" stroke="#f0a500" stroke-width="1.5"/>
+</g>
+<!-- Aguelhok drone -->
+<g class="clash" transform="translate(547,178)" style="transform-origin:547px 178px; animation-delay:.3s">
+<line x1="-5" y1="0" x2="5" y2="0" stroke="#9b59b6" stroke-width="2"/>
+<line x1="0" y1="-5" x2="0" y2="5" stroke="#9b59b6" stroke-width="2"/>
+<line x1="-3.5" y1="-3.5" x2="3.5" y2="3.5" stroke="#9b59b6" stroke-width="1.5"/>
+<line x1="3.5" y1="-3.5" x2="-3.5" y2="3.5" stroke="#9b59b6" stroke-width="1.5"/>
+</g>
+
+<!-- Africa Corps tag near Gao -->
+<rect x="464" y="318" width="62" height="16" rx="2" fill="rgba(192,57,43,.15)" stroke="rgba(192,57,43,.45)" stroke-width=".8"/>
+<text x="495" y="329" text-anchor="middle" font-family="'Share Tech Mono',monospace" font-size="7.5" fill="rgba(192,57,43,.9)">AFRICA CORPS</text>
+
+<!-- Drone label near Aguelhok -->
+<text x="574" y="175" font-family="'Share Tech Mono',monospace" font-size="7" fill="rgba(155,89,182,.7)">🎯 дрон 07.04.26</text>
+
+<!-- Country border on top -->
+<polygon class="country-outline"
+points="78,108 130,106 210,82 300,72 390,70 465,80 545,88 590,78 648,98 665,138 658,200 645,264 626,308 608,345 588,384 568,416 586,448 576,480 548,514 510,532 468,546 428,554 388,562 346,567 304,562 264,556 224,550 182,536 152,522 122,512 92,502 72,482 61,452 52,412 62,374 70,334 76,292 70,254 74,202 78,160 78,130"
+/>
+</svg>
+
+<!-- Tooltip -->
+<div id="tip">
+<div id="tip-name"></div>
+<div id="tip-ctrl" class="tip-ctrl">Контроль: <b id="tip-ctrl-val"></b></div>
+<div id="tip-note"></div>
+</div>
+```
+
+</div><!-- /map-wrap -->
+
+<!-- SIDE PANEL -->
+
+<div class="side">
+<div class="side-scroll">
+
+```
+<!-- LEGEND -->
+<div class="sec-hdr">// <span>Условные обозначения</span></div>
+<div class="legend">
+
+<div class="leg-group">
+<div class="leg-group-title">Территориальный контроль</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-swatch" style="background:rgba(59,159,255,.18);border:1.5px dashed rgba(59,159,255,.65);"></div></div>
+<span>Азавад — зона туарегских повстанцев (FLA)</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-swatch" style="background:rgba(217,79,59,.1);border:1px solid rgba(217,79,59,.4);"></div></div>
+<span>Контроль правительства Мали (FAMa)</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-swatch" style="background:rgba(240,165,0,.1);border:1px dashed rgba(240,165,0,.45);"></div></div>
+<span>Активность JNIM (аль-Каида)</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-swatch" style="background:none;border:1.5px dashed rgba(255,80,80,.65);"></div></div>
+<span>Спорная / активные боевые действия</span>
+</div>
+</div>
+
+<div class="leg-group">
+<div class="leg-group-title">Населённые пункты</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-dot" style="background:var(--govt);box-shadow:0 0 6px var(--govt)"></div></div>
+<span>Под контролем правительства / столица</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-dot" style="background:var(--rebel);box-shadow:0 0 6px var(--rebel)"></div></div>
+<span>Под контролем FLA / повстанцев</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-dot" style="background:var(--jnim)"></div></div>
+<span>Спорный город / линия фронта</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon"><div class="leg-dot" style="background:var(--isgs)"></div></div>
+<span>Зона ISGS / дрон-удар</span>
+</div>
+</div>
+
+<div class="leg-group">
+<div class="leg-group-title">Маркеры событий</div>
+<div class="leg-row">
+<div class="leg-icon" style="color:#ff4040;font-size:14px;font-weight:bold">✕</div>
+<span>Активные столкновения (мигает)</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon" style="font-size:13px">🎯</div>
+<span>Удар БПЛА / дрон-атака</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon">
+<div style="width:22px;height:12px;background:rgba(192,57,43,.2);border:1px solid rgba(192,57,43,.5);border-radius:2px;font-size:6px;display:flex;align-items:center;justify-content:center;color:rgba(192,57,43,.9)">AC</div>
+</div>
+<span>Присутствие Africa Corps (Россия)</span>
+</div>
+<div class="leg-row">
+<div class="leg-icon">
+<div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--rebel);animation:pulse-r 2.5s ease-out infinite"></div>
+</div>
+<span>Стратегически ключевой объект</span>
+</div>
+</div>
+
+<div class="leg-group">
+<div class="leg-group-title">Стороны конфликта</div>
+<div class="leg-row"><div class="leg-icon"><div class="leg-dot" style="background:var(--govt)"></div></div><span>FAMa — армия Мали (хунта Гоита)</span></div>
+<div class="leg-row"><div class="leg-icon"><div class="leg-dot" style="background:var(--rebel)"></div></div><span>FLA — Фронт освобождения Азавада</span></div>
+<div class="leg-row"><div class="leg-icon"><div class="leg-dot" style="background:var(--jnim)"></div></div><span>JNIM — аль-Каида в Сахеле</span></div>
+<div class="leg-row"><div class="leg-icon"><div class="leg-dot" style="background:var(--isgs)"></div></div><span>ISGS — Исламское государство (Сахель)</span></div>
+<div class="leg-row"><div class="leg-icon"><div class="leg-dot" style="background:var(--wagner)"></div></div><span>Africa Corps (РФ, бывш. Wagner)</span></div>
+</div>
+</div>
+
+<!-- KEY FACTS -->
+<div class="sec-hdr">// <span>Главное знать</span></div>
+<div class="facts">
+
+<div class="fact blue">
+<div class="fact-lbl">Что такое Азавад?</div>
+<div class="fact-txt">Территория ~820 000 км² на севере Мали. Населена туарегами и арабами. В ноябре 2024 г. FLA официально возобновила требование независимости. Конфликт идёт с 1960-х.</div>
+</div>
+
+<div class="fact red">
+<div class="fact-lbl">Хунта против FLA</div>
+<div class="fact-txt">С 2021 г. в Мали — военная хунта. Мирное соглашение 2015 г. (Алжир) разорвано в 2024. FLA захватила Кидаль, ведёт бои в Гао и регионе Кидаль (апрель 2026).</div>
+</div>
+
+<div class="fact">
+<div class="fact-lbl">Битва при Тинзауатен (июль 2024)</div>
+<div class="fact-txt">FLA + JNIM нанесли крупнейшее поражение Wagner/Africa Corps в Африке: ~84 наёмника и 47 малийских военных погибло. Переломный момент войны.</div>
+</div>
+
+<div class="fact red">
+<div class="fact-lbl">Россия и дроны</div>
+<div class="fact-txt">Africa Corps поддерживает FAMa. В декабре 2024 хунта получила турецкие Bayraktar Akıncı. В апреле 2026 Алжир сбил малийский дрон у своей границы — третий инцидент с авг. 2024.</div>
+</div>
+
+<div class="fact">
+<div class="fact-lbl">JNIM — двойная угроза</div>
+<div class="fact-txt">Аль-Каидовский JNIM воюет против FAMa и временами координируется с туарегами. В 2024 атаковал аэропорт Бамако, сжёг &gt;1000 домов в Бандиагаре.</div>
+</div>
+
+<div class="fact purple">
+<div class="fact-lbl">Гуманитарная катастрофа</div>
+<div class="fact-txt">600 000+ внутренне перемещённых (2024). За 10 мес. 2024: 326 атак JNIM на мирных жителей → 478 погибших (ACLED). Более 10 000 малийцев добрались до Канарских о-вов.</div>
+</div>
+
+<div class="fact green">
+<div class="fact-lbl">Апрель 2026 — сейчас</div>
+<div class="fact-txt">FLA удерживает Кидаль, активные бои в Гао. Дрон-атака на Africa Corps в Агелхоке (7 апр.). Алжир пресекает нарушения своего воздушного пространства.</div>
+</div>
+
+</div>
+</div><!-- /side-scroll -->
+
+<!-- Timeline bar -->
+<div class="tl-bar">
+<div class="tl-item"><span class="tl-yr">2012</span><div class="tl-ev">Туарегский мятеж, MNLA провозгласил Азавад</div></div>
+<div class="tl-item"><span class="tl-yr">2013</span><div class="tl-ev">Франция — операция Serval, вытеснение джихадистов</div></div>
+<div class="tl-item"><span class="tl-yr">2015</span><div class="tl-ev">Алжирский мирный договор</div></div>
+<div class="tl-item"><span class="tl-yr">2021</span><div class="tl-ev">Военный переворот, приход Wagner</div></div>
+<div class="tl-item"><span class="tl-yr">Ноя 2023</span><div class="tl-ev">FAMa+Wagner захватили Кидаль</div></div>
+<div class="tl-item"><span class="tl-yr">Июл 2024</span><div class="tl-ev">Разгром Wagner при Тинзауатен</div></div>
+<div class="tl-item"><span class="tl-yr">Ноя 2024</span><div class="tl-ev">Создан FLA — требование независимости</div></div>
+<div class="tl-item"><span class="tl-yr">2025–26</span><div class="tl-ev">FLA захватывает Кидаль и Гао, дрон-война</div></div>
+</div>
+```
+
+</div><!-- /side -->
+
+</div><!-- /body -->
+
+<script>
+const mapEl = document.querySelector('.map-wrap');
+const tip = document.getElementById('tip');
+
+document.querySelectorAll('.city-dot').forEach(g => {
+g.style.cursor = 'pointer';
+g.addEventListener('mouseenter', () => {
+document.getElementById('tip-name').textContent = g.dataset.n;
+document.getElementById('tip-ctrl-val').textContent = g.dataset.c;
+document.getElementById('tip-note').textContent = g.dataset.t;
+tip.classList.add('on');
+});
+g.addEventListener('mousemove', e => {
+const r = mapEl.getBoundingClientRect();
+let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+if (x + 230 > r.width) x -= 244;
+if (y + 120 > r.height) y -= 130;
+tip.style.left = x + 'px';
+tip.style.top = y + 'px';
+});
+g.addEventListener('mouseleave', () => tip.classList.remove('on'));
+});
+</script>
+
+</body>
+</html>
